@@ -1,5 +1,5 @@
 {
-  description = "Alfheim is a lighting engine replacement for Minecraft, optimized for performance and fixing many bugs";
+  description = "Sampo: Alfheim, Valkyrie and Red Core in one Minecraft 1.12.2 mod, with colored lighting for Embeddium Legacy";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
@@ -42,7 +42,7 @@
       runTasks;
   in {
     devShells.${system}.default = pkgs.mkShellNoCC {
-      name = "Alfheim";
+      name = "Sampo";
 
       packages =
         [

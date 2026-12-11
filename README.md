@@ -1,18 +1,61 @@
-[![Curse Forge](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/curseforge_vector.svg)](https://www.curseforge.com/minecraft/mc-mods/alfheim-lighting-engine)
-[![Modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg)](https://modrinth.com/mod/alfheim-lighting-engine)
-
-[![Buy Me a Coffee](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-singular_vector.svg)](https://www.buymeacoffee.com/desoroxxx)
-[![Discord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg)](https://discord.gg/hKpUYx7VwS)
-
 [![Java 8](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/built-with/java8_vector.svg)](https://adoptium.net/temurin/releases/?version=8)
 [![Gradle](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/built-with/gradle_vector.svg)](https://gradle.org/)
 [![Forge](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/forge_vector.svg)](http://files.minecraftforge.net/maven/net/minecraftforge/forge/index_1.12.2.html)
 
-# Alfheim
+# Sampo
+
+Sampo is Alfheim, Valkyrie and Red Core in one Minecraft 1.12.2 mod (Forge and Cleanroom), plus colored block light
+rendered through Embeddium Legacy.
+
+## Requirements
+
+- Minecraft 1.12.2 with Forge or Cleanroom
+- [MixinBooter](https://github.com/CleanroomMC/MixinBooter) 11.8 or newer on Forge (Cleanroom has it built in)
+- Embeddium Legacy, on the client
+
+Do not install Alfheim, Valkyrie or Red Core next to Sampo: it already contains them, and refuses to start if it finds
+them. OptiFine is not supported.
+
+## Colored lighting
+
+Block light takes the color of the block that gives it off. Sampo works out each light source's color in this order:
+
+1. A color set in the config (`emitterColors`).
+2. A built-in color for vanilla blocks (redstone torches are red, portals purple, lava orange, and so on).
+3. A color word in the block's name or block state: `red_lamp` glows red, a `light_blue` lantern glows light blue, and
+   dyed blocks use their dye color.
+4. The block's own textures: the dominant hue among its brightest, most saturated pixels.
+5. White.
+
+Stained glass and other colored see-through blocks tint the light passing through them. Colors mix where lights meet.
+
+Colored lighting is client-side only and works in multiplayer. It is turned off while a shader pack is active, since
+the pack draws the terrain itself. Entities, items and particles are lit as in vanilla.
+
+All of this can be configured in `config/sampo/colored_lighting.cfg` or in game. Entries look like
+`modid:block=#RRGGBB` or `modid:block[prop=value]=#RRGGBB`; a color word such as `red` works in place of the hex
+code, and `none` turns a filter off.
+
+## What is included
+
+### Valkyrie
+
+Client tweaks: zoom, leaf culling, faster model rendering, a custom window title and icon, a higher-precision depth
+buffer, and the [MC-67532](https://bugs.mojang.com/browse/MC-67532) hotbar fix (with fixes for AppleSkin, Mantle,
+Overloaded Armor Bar and TinyInv). Its config is `config/sampo/valkyrie.cfg`.
+
+Valkyrie's cloud renderer, fog settings, wireframe debug keys and terrain rendering changes are left out: Embeddium
+Legacy covers those.
+
+### Red Core
+
+The library Alfheim and Valkyrie are built on.
+
+### Alfheim
 
 Alfheim is a fork *(or a rewrite depending on your views on the [ship of Theseus](https://en.wikipedia.org/wiki/Ship_of_Theseus))* of [Hesperus] which is a fork of [Phosphor].
 
-## What benefit does this have over [Phosphor]/[Hesperus]?
+#### What benefit does this have over [Phosphor]/[Hesperus]?
 
 Alfheim aims to be compatible in all scenarios, and if for any reasons something is fundamentally incompatible, a warning will tell you what is happening instead of crashing with hardly any information.
 
@@ -42,7 +85,7 @@ Fixed in Alfheim:
 - [MC-104532](https://bugs.mojang.com/browse/MC-104532)
 - [MC-249343](https://bugs.mojang.com/browse/MC-249343)
 
-### Why not just PR to [Hesperus]? 
+#### Why not just PR to [Hesperus]? 
 
 Fair question, the reason is simple, Alfheim compared to [Hesperus] isn't just a fork to fix bugs, it is my continuation of it.
 And as seen in the past, my continuations of mods aren't just modifying some things, they are pretty invasive and basically change everything internally.
@@ -53,24 +96,10 @@ So then I decided to do Alfheim, as of now it focuses on optimizations, bug fixe
 [Hesperus]: https://www.curseforge.com/minecraft/mc-mods/hesperus
 [Phosphor]: https://www.curseforge.com/minecraft/mc-mods/phosphor-forge
 
----
+## Credits
 
-[![BisectHostingPromoBanner](https://github.com/user-attachments/assets/8e66200c-1a7c-4f0a-a12a-387bf7d7f0f6)](https://bisecthosting.com/Desoroxxx?r=Alfheim+GitHub)
-
-# Want to have your own mod or support me?
-
-If you're looking for a mod but don't have the development skills or time, consider commissioning me!
-My commissions are currently open and I would be happy to create a custom mod to fit your needs as long as you provide assets.
-
-[Commissions]
-
-You can also support me on a monthly basis by becoming a member.
-To thank you will have the possibility to access exclusive post and messages, Discord channel for WIP content, and even access to unreleased Prototypes or WIP Projects.
-
-[Membership]
-
-You can also [buy me a hot chocolate].
-
-[Commissions]: https://www.buymeacoffee.com/desoroxxx/commissions
-[Membership]: https://www.buymeacoffee.com/desoroxxx/membership
-[buy me a hot chocolate]: https://www.buymeacoffee.com/desoroxxx
+Alfheim, Valkyrie and Red Core are by Luna Mira Lage (Desoroxxx) and [Red Studio](https://github.com/Red-Studio-Ragnarok).
+Alfheim builds on [Phosphor] by Angeline (@jellysquid) and [Hesperus] by embeddedt and kappa-maintainer.
+The colored lighting is modeled on [Colorful Lighting](https://github.com/erykczy/colorful-lighting) by erykczy and
+its Sodium port, [colorful-lighting-sodium](https://github.com/Camawama/colorful-lighting-sodium) by Camawama, written
+fresh for 1.12.2.

@@ -1,4 +1,4 @@
-rootProject.name = "Alfheim"
+rootProject.name = "Sampo"
 
 pluginManagement {
 	repositories {

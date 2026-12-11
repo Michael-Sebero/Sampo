@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.redstudio.valkyrie.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"mixinPriority": 999,
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"BlockLeavesMixin",
+		"EntityRendererMixin",
+		"GuiMainMenuMixin",
+		"GuiSpectatorMixin",
+		"MathHelperMixin",
+		"MinecraftMixin",
+		"SplashProgressMixin",
+		"WorldVertexBufferUploaderMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

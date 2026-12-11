@@ -1,7 +1,5 @@
 package dev.redstudio.alfheim;
 
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.Mod;
 import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.connect.IMixinConnector;
 import org.spongepowered.asm.mixin.transformer.Config;
@@ -21,9 +19,10 @@ import static dev.redstudio.alfheim.ProjectConstants.*;
 ///
 /// This class contains constants and metadata & declares the mixins configs.
 ///
+/// Sampo: no longer a `@Mod`, the `sampo` mod container stands in for it. It is still the jar's `MixinConnector`.
+///
 /// @author Luna Mira Lage (Desoroxxx)
 /// @since 1.0
-@Mod(modid = ID, version = VERSION, updateJSON = "https://forge.curseupdate.com/910715/" + ID, useMetadata = true, dependencies = "required-after:mixinbooter@[12.6,);required-after:redcore@[0.7.1,);")
 public final class Alfheim implements IMixinConnector {
 
 	// TODO: Separate bugfixes and lighting engine
@@ -35,7 +34,8 @@ public final class Alfheim implements IMixinConnector {
 	public static final boolean IS_FLUIDLOGGED_API_LOADED = ModDiscoverer.isModPresent("fluidlogged_api");
 	public static final boolean IS_NOTHIRIUM_LOADED = ModDiscoverer.isModPresent("nothirium");
 	public static final boolean IS_VINTAGIUM_LOADED = ModDiscoverer.isModPresent("vintagium");
-	public static final boolean IS_CELERITAS_LOADED = ModDiscoverer.isModPresent("celeritas");
+	// Sampo: Embeddium Legacy is a Celeritas fork and schedules chunk rebuilds the same way
+	public static final boolean IS_CELERITAS_LOADED = ModDiscoverer.isModPresent("celeritas") || ModDiscoverer.isModPresent("embeddiumlegacy");
 
 	/// Checks if Cubic Chunks is installed.
 	///

@@ -1,0 +1,81 @@
+# Valkyrie
+# General
+valkyrie.snooze=Snooze
+
+# Keybindings
+keyBinding.openConfig=Open Config
+keyBinding.zoom=Zoom
+
+# JVM Check
+jvmCheck.title=Valkyrie: JVM Check
+
+jvmCheck.outdated.description=<html><p>Warning: An outdated version of Java has been detected. This can cause the following issues with your game.</p><ul><li>Poor performance and stuttering.</li><li>Crashes with newer mods.</li><li>Various security exploits.</li></ul><p>It is highly recommended to update Java to a newer version of Java 8.</p>
+jvmCheck.32bit.description=<html><p>Warning: A 32 bit version of Java has been detected. This can cause the following issues with your game.</p><ul><li>Poor performance and stuttering.</li><li>Crashes with newer mods.</li><li>Various security exploits.</li></ul><p>It is highly recommended to update Java to a 64 bit version.</p>
+
+jvmCheck.adoptiumLink=https://adoptium.net/temurin/releases/?version=8
+
+jvmCheck.download=Download
+jvmCheck.ignore=Ignore
+
+# Configuration
+sampo.valkyrie.general=General
+sampo.valkyrie.general.tooltip=General configuration
+
+sampo.valkyrie.general.highprecisiondepthbuffer=High Precision Depth Buffer
+sampo.valkyrie.general.highprecisiondepthbuffer.tooltip=Whether or not to use high precision depth buffer, this doesn't seem to be important or change much, but might be useful in the future.
+sampo.valkyrie.general.windowtitle=Window Title
+sampo.valkyrie.general.windowtitle.tooltip=The window title to use
+sampo.valkyrie.general.customicons=Custom Icons
+sampo.valkyrie.general.customicons.tooltip=Enable or disable the use of custom icons. For this feature to work, custom icons must be located under the "resourcepacks/icons" directory. Make sure all required icons are present with the following names: "icon_16", "icon_32", "icon_48", "icon_128", "icon_256".
+
+sampo.valkyrie.zoom=Zoom
+sampo.valkyrie.zoom.tooltip=Configuration for the zoom
+
+sampo.valkyrie.zoom.zoommultiplier=Zoom Multiplier
+sampo.valkyrie.zoom.zoommultiplier.tooltip=The multiplier for the zoom
+sampo.valkyrie.zoom.smoothzoomspeed=Smooth Zoom Speed
+sampo.valkyrie.zoom.smoothzoomspeed.tooltip=Speed of the smooth zoom
+sampo.valkyrie.zoom.smoothzoom=Smooth Zoom
+sampo.valkyrie.zoom.smoothzoom.tooltip=Make the zoom and de-zoom smooth
+sampo.valkyrie.zoom.smoothcamera=Smooth Camera
+sampo.valkyrie.zoom.smoothcamera.tooltip=Whether the camera should move smoothly or not when zoomed
+
+sampo.valkyrie.graphics=Graphics
+sampo.valkyrie.graphics.tooltip=Configuration for the graphics
+
+sampo.valkyrie.graphics.leaves=Leaves
+sampo.valkyrie.graphics.leaves.tooltip=Configuration for the leaves
+sampo.valkyrie.graphics.leaves.fancyleaves=Fancy Leaves
+sampo.valkyrie.graphics.leaves.fancyleaves.tooltip=Whether or not the leaves should be transparent
+sampo.valkyrie.graphics.leaves.leavesculling=Leaves Culling
+sampo.valkyrie.graphics.leaves.leavesculling.tooltip=Whether or not the leaves should be culled, culling hides the leaves that you are not going to see to save performance
+sampo.valkyrie.graphics.leaves.leavescullingdepth=Leaves Culling Depth
+sampo.valkyrie.graphics.leaves.leavescullingdepth.tooltip=The depth at which leafs blocks should be culled, 1 means everything except the outside should be culled
+
+sampo.valkyrie.mc67532fix=MC-67532 Fix
+sampo.valkyrie.mc67532fix.tooltip=Configuration for the MC-67532 fix
+
+sampo.valkyrie.mc67532fix.enabled=Enabled
+sampo.valkyrie.mc67532fix.enabled.tooltip=Whether or not the MC-67532 fix is enabled
+sampo.valkyrie.mc67532fix.offset=Offset
+sampo.valkyrie.mc67532fix.offset.tooltip=How much should the hotbar be offset from the bottom of the screen
+
+# Colored lighting
+sampo.colored_lighting=Colored Lighting
+sampo.colored_lighting.tooltip=Block light takes the color of the block that emits it
+sampo.colored_lighting.enabled=Enabled
+sampo.colored_lighting.enabled.tooltip=Color block light by the blocks that emit it. Needs Embeddium Legacy, and is off while a shader pack is active.
+sampo.colored_lighting.saturation=Saturation
+sampo.colored_lighting.saturation.tooltip=How strongly light is tinted: 0 looks like vanilla, 1 is the full color
+sampo.colored_lighting.colorsfromnames=Colors From Names
+sampo.colored_lighting.colorsfromnames.tooltip=Color light sources by the color words in their names first (red_lamp glows red)
+sampo.colored_lighting.colorsfromtextures=Colors From Textures
+sampo.colored_lighting.colorsfromtextures.tooltip=Otherwise use the dominant color of the block's textures, weighted towards its brightest, most saturated pixels
+sampo.colored_lighting.coloredfilters=Colored Filters
+sampo.colored_lighting.coloredfilters.tooltip=Let stained glass and other colored see-through blocks tint the light passing through them
+sampo.colored_lighting.emittercolors=Emitter Colors
+sampo.colored_lighting.emittercolors.tooltip=Fixed light colors, one per line: modid:block=#RRGGBB or modid:block[prop=value]=#RRGGBB
+sampo.colored_lighting.filtercolors=Filter Colors
+sampo.colored_lighting.filtercolors.tooltip=Fixed filter colors in the same format; none disables a filter
+sampo.colored_lighting.framebudgetmillis=Frame Budget (ms)
+sampo.colored_lighting.framebudgetmillis.tooltip=Time per frame spent filling in colored light after chunks load

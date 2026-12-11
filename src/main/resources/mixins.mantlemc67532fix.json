@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.redstudio.valkyrie.mixin.mc67532fix.mantle",
+	"compatibilityLevel": "JAVA_8",
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"ExtraHeartRenderHandlerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

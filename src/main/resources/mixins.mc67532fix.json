@@ -1,0 +1,15 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.redstudio.valkyrie.mixin.mc67532fix",
+	"compatibilityLevel": "JAVA_8",
+	"mixinPriority": 999,
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"GuiIngameForgeMixin",
+		"GuiIngameMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

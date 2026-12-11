@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.michaelsebero.sampo.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"NetHandlerPlayClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
