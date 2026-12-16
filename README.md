@@ -47,6 +47,28 @@ Overloaded Armor Bar and TinyInv). Its config is `config/sampo/valkyrie.cfg`.
 Valkyrie's cloud renderer, fog settings, wireframe debug keys and terrain rendering changes are left out: Embeddium
 Legacy covers those.
 
+### Rendering fixes
+
+Sampo fixes these vanilla bugs on the client. Each one can be turned off in `config/sampo/bug_fixes.cfg` (takes
+effect after a restart):
+
+- [MC-31681](https://bugs.mojang.com/browse/MC-31681), [MC-118971](https://bugs.mojang.com/browse/MC-118971): fog and
+  the sky darken when the camera is indoors, under trees or inside a block (below 32 chunks of render distance).
+- [MC-123654](https://bugs.mojang.com/browse/MC-123654): no sky, sun, moon, stars or clouds below 4 chunks of render
+  distance.
+- [MC-41822](https://bugs.mojang.com/browse/MC-41822): black squares and triangles in the End sky at low render
+  distances.
+- [MC-79867](https://bugs.mojang.com/browse/MC-79867): guardian beams make nearby entities look too bright.
+- [MC-69696](https://bugs.mojang.com/browse/MC-69696): fire on burning spiders and endermen is too dark.
+- [MC-108003](https://bugs.mojang.com/browse/MC-108003): experience orbs turn dark when seen from above or below.
+- [MC-4544](https://bugs.mojang.com/browse/MC-4544): firework flashes are too dark.
+- [MC-75465](https://bugs.mojang.com/browse/MC-75465): the darkness vignette doesn't follow the light level while the
+  HUD is hidden.
+
+Forge already fixes [MC-51150](https://bugs.mojang.com/browse/MC-51150) and
+[MC-58177](https://bugs.mojang.com/browse/MC-58177). Alfheim's fixes are listed below; Embeddium Legacy handles terrain
+rendering (smooth lighting, culling).
+
 ### Red Core
 
 The library Alfheim and Valkyrie are built on.

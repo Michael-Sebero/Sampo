@@ -41,7 +41,7 @@ public final class SampoPlugin extends RedLoadingPlugin implements IEarlyMixinLo
 	public List<String> getMixinConfigs() {
 		refuseMergedMods();
 
-		return Arrays.asList("mixins.valkyrie.json", "mixins.mc67532fix.json", "mixins.sampo.json");
+		return Arrays.asList("mixins.valkyrie.json", "mixins.mc67532fix.json", "mixins.sampo.json", "mixins.sampo.bugfixes.json");
 	}
 
 	@Override

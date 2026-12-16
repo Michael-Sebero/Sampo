@@ -2,11 +2,29 @@ package com.michaelsebero.sampo.client.light;
 
 /// Packing helpers for colored light values.
 ///
-/// Stored light is 12 bits: `red << 8 | green << 4 | blue`, each channel 0-15 like a vanilla light level. Colors that
-/// describe a hue (what an emitter or filter looks like) are 24-bit `0xRRGGBB`.
+/// Stored light is 12 bits: `red << 8 | green << 4 | blue`, each channel 0-15. Colors that describe a hue (what an
+/// emitter or filter looks like) are 24-bit `0xRRGGBB`.
+///
+/// Channels are stored on a log scale: a channel [#LOG_STEPS] below the brightest one carries half its intensity, so
+/// the strongest channel is the light level and the others say how much weaker they are. Spreading subtracts the same
+/// amount from every channel, which on this scale keeps the ratios between them, so light keeps its hue as it fades.
+/// (Stored linearly, orange lava light at 15, 6, 1 would be a pure red 9, 0, 0 six blocks away.) A channel of 0 is
+/// no light at all.
 public final class LightColor {
 
 	public static final int WHITE_RGB = 0xFFFFFF;
+
+	/// Channel steps per halving of intensity. More steps resolve hues more finely, fewer let weak channels travel
+	/// further before they reach 0.
+	public static final int LOG_STEPS = 4;
+
+	/// `2^(-d / LOG_STEPS)` for a channel `d` steps below the brightest.
+	private static final float[] RELATIVE_INTENSITY = new float[16];
+
+	static {
+		for (int d = 0; d < 16; d++)
+			RELATIVE_INTENSITY[d] = (float) Math.pow(2, -d / (double) LOG_STEPS);
+	}
 
 	private LightColor() {
 	}
@@ -37,24 +55,46 @@ public final class LightColor {
 		return pack(Math.max(0, red(packed) - amount), Math.max(0, green(packed) - amount), Math.max(0, blue(packed) - amount));
 	}
 
-	/// Per-channel minimum of a packed value and a 0-15 cap derived from a hue.
-	public static int clampToFilter(final int packed, final int filterRgb) {
-		return pack(Math.min(red(packed), channelTo4(filterRgb >> 16 & 0xFF)),
-				Math.min(green(packed), channelTo4(filterRgb >> 8 & 0xFF)),
-				Math.min(blue(packed), channelTo4(filterRgb & 0xFF)));
+	/// Light passed through a filter of hue `filterRgb`: each channel keeps the fraction of its intensity the filter
+	/// lets through (255 all of it, 0 none).
+	public static int filter(final int packed, final int filterRgb) {
+		return pack(Math.max(0, red(packed) - logSteps(filterRgb >> 16 & 0xFF, 255)),
+				Math.max(0, green(packed) - logSteps(filterRgb >> 8 & 0xFF, 255)),
+				Math.max(0, blue(packed) - logSteps(filterRgb & 0xFF, 255)));
 	}
 
 	/// The packed light a source of `level` (0-15) emits in the hue `rgb`.
 	public static int emission(final int level, final int rgb) {
-		return pack(scale(level, rgb >> 16 & 0xFF), scale(level, rgb >> 8 & 0xFF), scale(level, rgb & 0xFF));
+		final int r = rgb >> 16 & 0xFF;
+		final int g = rgb >> 8 & 0xFF;
+		final int b = rgb & 0xFF;
+		final int max = Math.max(r, Math.max(g, b));
+
+		if (level <= 0 || max == 0)
+			return 0;
+
+		return pack(Math.max(0, level - logSteps(r, max)), Math.max(0, level - logSteps(g, max)), Math.max(0, level - logSteps(b, max)));
 	}
 
-	private static int scale(final int level, final int channel) {
-		return (level * channel + 127) / 255;
+	/// How many [#LOG_STEPS] `channel` lies below `max`; 15 (nothing left) for 0.
+	private static int logSteps(final int channel, final int max) {
+		if (channel <= 0)
+			return 15;
+
+		if (channel >= max)
+			return 0;
+
+		return Math.min(15, (int) Math.round(-LOG_STEPS * Math.log(channel / (double) max) / Math.log(2)));
 	}
 
-	private static int channelTo4(final int channel) {
-		return (channel * 15 + 127) / 255;
+	/// The light level of a packed value: its brightest channel.
+	public static int level(final int packed) {
+		return Math.max(red(packed), Math.max(green(packed), blue(packed)));
+	}
+
+	/// The linear intensity (0-1) of a stored channel relative to the brightest channel `level` of the same value.
+	public static float relativeIntensity(final int channel, final int level) {
+		return channel <= 0 ? 0 : RELATIVE_INTENSITY[level - channel];
 	}
 
 	/// Scales a hue so its brightest channel is 255; black stays black.

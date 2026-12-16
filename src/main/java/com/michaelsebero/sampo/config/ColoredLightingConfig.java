@@ -36,7 +36,8 @@ public final class ColoredLightingConfig {
 	public static String[] emitterColors = {};
 
 	@Config.Comment({"Light filters that override the automatic ones, in the same format as emitterColors.",
-			"Light passing through the block keeps at most this much of each channel. Use none to disable a filter."})
+			"Light passing through the block keeps this fraction of each channel (#FF0000 lets only red through).",
+			"Use none to disable a filter."})
 	public static String[] filterColors = {};
 
 	@Config.Comment({"Milliseconds per frame spent spreading colored light after chunks load.",

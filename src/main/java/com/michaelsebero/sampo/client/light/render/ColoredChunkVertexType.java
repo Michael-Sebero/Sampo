@@ -9,7 +9,8 @@ import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
 import java.util.Map;
 
 /// One of Embeddium Legacy's terrain vertex formats with four bytes appended: the hue of the block light reaching
-/// the vertex (`a_SampoLightTint`, RGB, with alpha 0 meaning "no colored light here, render as vanilla").
+/// the vertex (`a_SampoLightTint`, RGB, with alpha the colored light's level times 17, 0 meaning "no colored light
+/// here, render as vanilla").
 ///
 /// Everything else is delegated to the wrapped format, including its shader library, so the vertex shader decodes
 /// the vertex exactly as Embeddium Legacy would and only reads the extra attribute on top.

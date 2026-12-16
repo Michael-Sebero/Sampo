@@ -15,7 +15,7 @@ import static dev.redstudio.alfheim.ProjectConstants.*;
 //  | $$  | $$| $$| $$      | $$  | $$| $$_____/| $$| $$ | $$ | $$
 //  | $$  | $$| $$| $$      | $$  | $$|  $$$$$$$| $$| $$ | $$ | $$
 //  |__/  |__/|__/|__/      |__/  |__/ \_______/|__/|__/ |__/ |__/
-/// The main class of Alfheim.
+/// The main class of Alfheim. 
 ///
 /// This class contains constants and metadata & declares the mixins configs.
 ///
