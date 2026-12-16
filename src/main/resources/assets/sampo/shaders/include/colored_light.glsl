@@ -17,7 +17,8 @@ vec4 _sampo_light_color(ivec2 lightCoord) {
     if (tint.a > 0.01) {
         float coloredLevel = tint.a * 15.0;
         float blockLevel = float(lightCoord.x) / 16.0;
-        float strength = clamp(coloredLevel / max(blockLevel, 1.0), 0.0, 1.0);
+        // Level 15 (always, unless desaturate is on) applies the tint in full, exactly as without the fade
+        float strength = tint.a > 0.999 ? 1.0 : clamp(coloredLevel / max(blockLevel, 1.0), 0.0, 1.0);
 
         vec3 skyOnly = _light_color(ivec2(0, lightCoord.y)).rgb;
         vec3 blockPart = max(full.rgb - skyOnly, vec3(0.0));

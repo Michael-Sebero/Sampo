@@ -16,6 +16,11 @@ public final class ColoredLightingConfig {
 	@Config.RangeDouble(min = 0, max = 2)
 	public static double saturation = 1.0;
 
+	@Config.Comment({"Keep the hue of light as it fades, and fade colored light towards white where other light is",
+			"brighter. Off, light grows more saturated with distance (orange lava light turns deep red) and colors",
+			"everything it reaches at full strength."})
+	public static boolean desaturate = false;
+
 	@Config.Comment({"Light sources with no configured color are colored by the color words in their name first",
 			"(red_lamp glows red, tile.lampBlue glows blue), also checking block state values such as color=lime."})
 	public static boolean colorsFromNames = true;
@@ -36,7 +41,8 @@ public final class ColoredLightingConfig {
 	public static String[] emitterColors = {};
 
 	@Config.Comment({"Light filters that override the automatic ones, in the same format as emitterColors.",
-			"Light passing through the block keeps this fraction of each channel (#FF0000 lets only red through).",
+			"Light passing through the block keeps at most this much of each channel (#FF0000 lets only red through;",
+			"with desaturate on, each channel keeps this fraction instead).",
 			"Use none to disable a filter."})
 	public static String[] filterColors = {};
 

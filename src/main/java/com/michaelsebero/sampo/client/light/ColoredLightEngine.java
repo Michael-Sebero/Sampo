@@ -20,8 +20,8 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 /// The rules mirror vanilla block light so the two stay in step: a source of level 15 reaches 14 blocks, every block
 /// passed costs at least one level (more for blocks with light opacity, such as water), and fully opaque blocks stop
 /// it. The difference is that red, green and blue are spread separately, so a red lamp next to a blue one lights the
-/// space between them purple. Filters (stained glass) take away part of each channel of light passing through them,
-/// see [LightColor#filter(int, int)].
+/// space between them purple. Filters (stained glass) limit each channel of light passing through them, see
+/// [LightColor#filter(int, int)].
 ///
 /// Only the hue of this light reaches the screen; how bright a block is still comes from vanilla (or Alfheim's)
 /// light levels, smooth lighting and ambient occlusion, see [com.michaelsebero.sampo.client.light.render].

@@ -23,8 +23,8 @@ import static org.taumc.celeritas.lwjgl.LWJGLServiceProvider.LWJGL;
 /// it lands in the space the face looks into. The eight blocks around that point are blended trilinearly, skipping
 /// blocks without colored light (solid blocks next to the face would otherwise wash the color out at corners), and
 /// the result is normalized: only the hue is passed on, the brightness still comes from vanilla light. The alpha
-/// carries the colored light's level, so the shader can fade the tint where vanilla block light is brighter than the
-/// colored light accounts for.
+/// carries the colored light's level (always 15 unless [ColoredLightingConfig#desaturate] is on), so the shader can
+/// fade the tint where vanilla block light is brighter than the colored light accounts for.
 ///
 /// One instance per chunk builder thread and render pass, never shared.
 final class ColoredChunkVertexEncoder implements ChunkVertexEncoder, BlockAwareChunkVertexEncoder {
@@ -140,9 +140,13 @@ final class ColoredChunkVertexEncoder implements ChunkVertexEncoder, BlockAwareC
 
 	/// Trilinear blend of the colored light around a point, block centers being at `n + 0.5`.
 	///
-	/// Each block adds its hue (decoded from [LightColor]'s log scale) weighted by its light level, so dim fringes of a
-	/// light barely affect the color next to a bright one.
+	/// Linear storage: the channels are summed as they are and the tint is applied at full strength (alpha 255).
+	///
+	/// Log-scale storage ([ColoredLightingConfig#desaturate]): each block adds its hue weighted by its light level, so
+	/// dim fringes of a light barely affect the color next to a bright one, and the alpha carries the level so the
+	/// shader can fade the tint where vanilla light is brighter.
 	private static int sample(final ColoredLightStorage storage, final float x, final float y, final float z, final float saturation) {
+		final boolean logScale = LightColor.logScale();
 		final float fx = x - 0.5F, fy = y - 0.5F, fz = z - 0.5F;
 		final int x0 = floor(fx), y0 = floor(fy), z0 = floor(fz);
 		final float tx = fx - x0, ty = fy - y0, tz = fz - z0;
@@ -161,6 +165,15 @@ final class ColoredChunkVertexEncoder implements ChunkVertexEncoder, BlockAwareC
 			if (light == 0)
 				continue;
 
+			weightSum += weight;
+
+			if (!logScale) {
+				red += LightColor.red(light) * weight;
+				green += LightColor.green(light) * weight;
+				blue += LightColor.blue(light) * weight;
+				continue;
+			}
+
 			final int level = LightColor.level(light);
 			final float levelWeight = weight * level;
 
@@ -168,7 +181,6 @@ final class ColoredChunkVertexEncoder implements ChunkVertexEncoder, BlockAwareC
 			green += LightColor.relativeIntensity(LightColor.green(light), level) * levelWeight;
 			blue += LightColor.relativeIntensity(LightColor.blue(light), level) * levelWeight;
 			levelSum += levelWeight;
-			weightSum += weight;
 		}
 
 		if (weightSum <= 0)
@@ -184,8 +196,8 @@ final class ColoredChunkVertexEncoder implements ChunkVertexEncoder, BlockAwareC
 		final float g = 1 - (1 - green / max) * saturation;
 		final float b = 1 - (1 - blue / max) * saturation;
 
-		// Level of the colored light here, 1-15, as 17-255 (0 stays "no tint")
-		final int level = Math.max(1, Math.min(15, Math.round(levelSum / weightSum)));
+		// Level of the colored light here, 1-15, as 17-255 (0 stays "no tint"); 15 applies the tint in full
+		final int level = logScale ? Math.max(1, Math.min(15, Math.round(levelSum / weightSum))) : 15;
 
 		return level * 17 << 24 | toByte(b) << 16 | toByte(g) << 8 | toByte(r);
 	}

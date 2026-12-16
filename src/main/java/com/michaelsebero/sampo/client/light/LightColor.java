@@ -1,15 +1,22 @@
 package com.michaelsebero.sampo.client.light;
 
+import com.michaelsebero.sampo.config.ColoredLightingConfig;
+
 /// Packing helpers for colored light values.
 ///
 /// Stored light is 12 bits: `red << 8 | green << 4 | blue`, each channel 0-15. Colors that describe a hue (what an
 /// emitter or filter looks like) are 24-bit `0xRRGGBB`.
 ///
-/// Channels are stored on a log scale: a channel [#LOG_STEPS] below the brightest one carries half its intensity, so
-/// the strongest channel is the light level and the others say how much weaker they are. Spreading subtracts the same
-/// amount from every channel, which on this scale keeps the ratios between them, so light keeps its hue as it fades.
-/// (Stored linearly, orange lava light at 15, 6, 1 would be a pure red 9, 0, 0 six blocks away.) A channel of 0 is
-/// no light at all.
+/// Channels are stored one of two ways, chosen by [ColoredLightingConfig#desaturate] (see [#logScale()]):
+///
+/// - Linear (the default): each channel is a light level of its own. Spreading subtracts the same amount from every
+///   channel, so the weaker channels run out first and light grows more saturated as it fades: orange lava light at
+///   15, 6, 1 is a deep red 9, 0, 0 six blocks away.
+/// - Log scale: a channel [#LOG_STEPS] below the brightest one carries half its intensity, so the strongest channel is
+///   the light level and the others say how much weaker they are. Subtracting the same amount from every channel then
+///   keeps the ratios between them, so light keeps its hue as it fades.
+///
+/// A channel of 0 is no light at all either way.
 public final class LightColor {
 
 	public static final int WHITE_RGB = 0xFFFFFF;
@@ -27,6 +34,11 @@ public final class LightColor {
 	}
 
 	private LightColor() {
+	}
+
+	/// Whether channels are stored on the log scale. Changing it needs a relight, which a config change does.
+	public static boolean logScale() {
+		return ColoredLightingConfig.desaturate;
 	}
 
 	public static int pack(final int red, final int green, final int blue) {
@@ -55,9 +67,14 @@ public final class LightColor {
 		return pack(Math.max(0, red(packed) - amount), Math.max(0, green(packed) - amount), Math.max(0, blue(packed) - amount));
 	}
 
-	/// Light passed through a filter of hue `filterRgb`: each channel keeps the fraction of its intensity the filter
-	/// lets through (255 all of it, 0 none).
+	/// Light passed through a filter of hue `filterRgb`. Linear: each channel is capped at the filter's level for it.
+	/// Log scale: each channel keeps the fraction of its intensity the filter lets through (255 all of it, 0 none).
 	public static int filter(final int packed, final int filterRgb) {
+		if (!logScale())
+			return pack(Math.min(red(packed), channelTo4(filterRgb >> 16 & 0xFF)),
+					Math.min(green(packed), channelTo4(filterRgb >> 8 & 0xFF)),
+					Math.min(blue(packed), channelTo4(filterRgb & 0xFF)));
+
 		return pack(Math.max(0, red(packed) - logSteps(filterRgb >> 16 & 0xFF, 255)),
 				Math.max(0, green(packed) - logSteps(filterRgb >> 8 & 0xFF, 255)),
 				Math.max(0, blue(packed) - logSteps(filterRgb & 0xFF, 255)));
@@ -73,7 +90,18 @@ public final class LightColor {
 		if (level <= 0 || max == 0)
 			return 0;
 
+		if (!logScale())
+			return pack(scale(level, r), scale(level, g), scale(level, b));
+
 		return pack(Math.max(0, level - logSteps(r, max)), Math.max(0, level - logSteps(g, max)), Math.max(0, level - logSteps(b, max)));
+	}
+
+	private static int scale(final int level, final int channel) {
+		return (level * channel + 127) / 255;
+	}
+
+	private static int channelTo4(final int channel) {
+		return (channel * 15 + 127) / 255;
 	}
 
 	/// How many [#LOG_STEPS] `channel` lies below `max`; 15 (nothing left) for 0.
@@ -92,7 +120,7 @@ public final class LightColor {
 		return Math.max(red(packed), Math.max(green(packed), blue(packed)));
 	}
 
-	/// The linear intensity (0-1) of a stored channel relative to the brightest channel `level` of the same value.
+	/// The linear intensity (0-1) of a log-scale channel relative to the brightest channel `level` of the same value.
 	public static float relativeIntensity(final int channel, final int level) {
 		return channel <= 0 ? 0 : RELATIVE_INTENSITY[level - channel];
 	}
