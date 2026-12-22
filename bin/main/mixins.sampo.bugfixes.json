@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.michaelsebero.sampo.mixin.bugfix",
+	"plugin": "com.michaelsebero.sampo.asm.BugFixesMixinPlugin",
+	"compatibilityLevel": "JAVA_8",
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"EntityRendererFogBrightnessMixin",
+		"EntityRendererLowRenderDistanceSkyMixin",
+		"GameSettingsLowRenderDistanceCloudsMixin",
+		"GuiIngameVignetteMixin",
+		"LayerEndermanEyesMixin",
+		"LayerSpiderEyesMixin",
+		"ParticleFireworkOverlayMixin",
+		"RenderGuardianMixin",
+		"RenderXPOrbMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -5,12 +5,14 @@ import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.NibbleArray;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
@@ -36,6 +38,19 @@ public final class ColoredLightEngine {
 
 	/// How long dirty sections may wait while chunks are still filling in, so one chunk is not re-meshed every frame.
 	private static final long FLUSH_INTERVAL_NANOS = 100_000_000L;
+
+	/// Whether a block class overrides Forge's `Block#getLightValue(IBlockState, IBlockAccess, BlockPos)`. Forge added
+	/// that method, so it has the same name in and out of the development environment.
+	private static final ClassValue<Boolean> COMPUTES_LIGHT = new ClassValue<Boolean>() {
+		@Override
+		protected Boolean computeValue(final Class<?> type) {
+			try {
+				return type.getMethod("getLightValue", IBlockState.class, IBlockAccess.class, BlockPos.class).getDeclaringClass() != Block.class;
+			} catch (final NoSuchMethodException | LinkageError exception) {
+				return true; // cannot tell, so ask the block every time
+			}
+		}
+	};
 
 	private final WorldClient world;
 	private final EmitterColors colors;
@@ -223,9 +238,11 @@ public final class ColoredLightEngine {
 		pullFromNeighbour(chunkX, chunkZ + 1, 0, false, baseZ + 16);
 	}
 
-	/// Forge lets blocks compute their light from the world, which [IBlockState#getLightValue()] cannot see.
+	/// Forge lets blocks compute their light from the world, which [IBlockState#getLightValue()] cannot see. Some do so
+	/// from a tile entity, others from no more than their state (modded glow berries, for example).
 	private static boolean hasDynamicLight(final IBlockState state) {
-		return state.getBlock().hasTileEntity(state);
+		final Block block = state.getBlock();
+		return COMPUTES_LIGHT.get(block.getClass()) || block.hasTileEntity(state);
 	}
 
 	private void pullFromNeighbour(final int chunkX, final int chunkZ, final int edge, final boolean alongX, final int worldEdge) {

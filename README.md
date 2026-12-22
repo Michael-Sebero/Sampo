@@ -24,7 +24,8 @@ Block light takes the color of the block that gives it off. Sampo works out each
 2. A built-in color for vanilla blocks (redstone torches are red, portals purple, lava orange, and so on).
 3. A color word in the block's name or block state: `red_lamp` glows red, a `light_blue` lantern glows light blue, and
    dyed blocks use their dye color.
-4. The block's own textures: the dominant hue among its brightest, most saturated pixels.
+4. The block's own textures: the dominant hue among its brightest, most saturated pixels. Glowing warm colors (red,
+   orange, yellow) come first even when they cover less of the block, so glow berries give off orange light, not green.
 5. White.
 
 Stained glass and other colored see-through blocks tint the light passing through them. Colors mix where lights meet.

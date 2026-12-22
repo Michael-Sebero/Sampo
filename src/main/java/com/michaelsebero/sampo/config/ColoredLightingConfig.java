@@ -26,7 +26,8 @@ public final class ColoredLightingConfig {
 	public static boolean colorsFromNames = true;
 
 	@Config.Comment({"Light sources whose name has no color word are colored by the dominant color of their textures,",
-			"weighted towards bright, saturated pixels so the glowing part of a block decides."})
+			"weighted towards bright, saturated pixels so the glowing part of a block decides.",
+			"Glowing warm colors (red, orange, yellow) win even when they cover less of the block."})
 	public static boolean colorsFromTextures = true;
 
 	@Config.Comment({"Translucent blocks with a color in their name or state (stained glass, modded tinted glass) tint the",

@@ -60,7 +60,8 @@ public final class ZoomHandler {
 		}
 
 		if (ValkyrieConfig.zoom.smoothZoom) {
-			currentLevel += (float) ((targetLevel - currentLevel) * ValkyrieConfig.zoom.smoothZoomSpeed * deltaTime);
+			// Sampo: at most the whole way there, or a long frame overshoots the target and turns the FOV negative
+			currentLevel += (float) ((targetLevel - currentLevel) * Math.min(1, ValkyrieConfig.zoom.smoothZoomSpeed * deltaTime));
 		} else {
 			currentLevel = targetLevel;
 		}

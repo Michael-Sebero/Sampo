@@ -1,0 +1,16 @@
+[
+	{
+		"modid": "${id}",
+		"name": "${name}",
+		"description": "Alfheim, Valkyrie and Red Core in one mod, plus colored lighting for Embeddium Legacy.\n\n§lAlfheim§r: a lighting engine replacement that is faster and fixes many vanilla lighting bugs.\n§lValkyrie§r: client tweaks: zoom, leaf culling, faster model rendering, window title and icons, MC-67532 fix.\n§lRed Core§r: the library both are built on.\n§lColored lighting§r: block light takes the color of the block that emits it, worked out from the block's name and textures.",
+		"version": "${version}",
+		"mcversion": "1.12.2",
+		"url": "https://github.com/Michael-Sebero/Sampo",
+		"authorList": ["Michael Sebero"],
+		"credits": "Alfheim, Valkyrie and Red Core by Luna Mira Lage (Desoroxxx) and Red Studio, with kappa-maintainer, embeddedt and Angeline (@jellysquid) for Alfheim. Colored lighting is modeled on Colorful Lighting by erykczy and Camawama.",
+		"logoFile": "logo.png",
+		"requiredMods": ["mixinbooter"],
+		"dependencies": ["mixinbooter", "embeddiumlegacy"],
+		"useDependencyInformation": false
+	}
+]

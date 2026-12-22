@@ -1,0 +1,14 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.redstudio.valkyrie.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"mixinPriority": 999,
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"ModelRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

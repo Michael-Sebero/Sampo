@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.redstudio.alfheim.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixinPriority": 999,
+  "refmap": "mixins.sampo.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "client.BlockModelRendererMixin",
+    "client.MinecraftMixin",
+    "client.RenderGlobalMixin"
+  ],
+  "mixins": [
+    "AnvilChunkLoaderMixin",
+    "BlockMixin",
+    "BlockSlabMixin",
+    "BlockStairsMixin",
+    "BlockStateContainerMixin",
+    "BlockStateContainerMixin$StateImplementationMixin",
+    "ChunkCacheMixin",
+    "ChunkMixin",
+    "ChunkProviderServerMixin",
+    "ExtendedBlockStorageMixin",
+    "SPacketChunkDataMixin",
+    "WorldMixin"
+  ]
+}

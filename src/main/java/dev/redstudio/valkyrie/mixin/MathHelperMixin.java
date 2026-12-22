@@ -4,22 +4,32 @@ import net.jafama.FastMath;
 import net.minecraft.util.math.MathHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(MathHelper.class)
 public final class MathHelperMixin {
+
+	/// Sampo: Jafama's quick sine and cosine return 1 for NaN and for angles past about 6.59 million, where vanilla's
+	/// table gives 0. Vanilla depends on that: until the player is first hurt, `EntityRenderer#hurtCameraEffect` takes
+	/// the sine of 0 / 0 whenever a frame falls exactly on a tick, and a sine of 1 there tilts the view by 14 degrees.
+	/// Such single tilted frames made the screen seem to shake. The comparison is false for NaN.
+	@Unique
+	private static boolean sampo$inQuickRange(final float angle) {
+		return Math.abs(angle) < 6_500_000;
+	}
 
 	/// @reason Improving performance
 	/// @author Luna Mira Lage (Desoroxxx)
 	@Overwrite
 	public static float sin(float value) {
-		return (float) FastMath.sinQuick(value);
+		return sampo$inQuickRange(value) ? (float) FastMath.sinQuick(value) : 0;
 	}
 
 	/// @reason Improving performance
 	/// @author Luna Mira Lage (Desoroxxx)
 	@Overwrite
 	public static float cos(float value) {
-		return (float) FastMath.cosQuick(value);
+		return sampo$inQuickRange(value) ? (float) FastMath.cosQuick(value) : 0;
 	}
 
 	/// @reason Improving performance

@@ -1,0 +1,14 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.redstudio.valkyrie.mixin.mc67532fix.tinyinv",
+	"compatibilityLevel": "JAVA_8",
+	"mixinPriority": 999,
+	"refmap": "mixins.sampo.refmap.json",
+	"client": [
+		"RenderUtilsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
